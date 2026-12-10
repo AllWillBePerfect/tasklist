@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from database import get_db
 from repositories.users import UserRepository
-from schemas import UserCreate, UserOut
+from schemas import UserCreate, UserOut, TokenOut
 from services.auth import AuthService
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -27,9 +27,9 @@ def register(
   return service.register(payload)
 
 
-@router.post("/login", response_model=UserOut)
+@router.post("/login", response_model=TokenOut)
 def login(
-  payload: UserCreate,
-  service: AuthService = Depends(get_auth_service),
+    payload: UserCreate,
+    service: AuthService = Depends(get_auth_service),
 ):
-  return service.authenticate(payload.email, payload.password)
+    return service.authenticate(payload.email, payload.password)

@@ -21,6 +21,12 @@ if config.config_file_name is not None:
 import models
 from database import Base
 
+import models
+from config import settings
+from database import Base
+
+config.set_main_option("sqlalchemy.url", settings.database_url)
+
 target_metadata = Base.metadata
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
